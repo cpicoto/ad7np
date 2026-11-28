@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071222">
-  <meta name="description" content="Download WW7ATS for Windows, Linux, macOS, iOS, iPadOS, Android, and tvOS.">
+  <meta name="description" content="Download WW7ATS, select Windows camera and microphone inputs, and share an application window in an amateur television broadcast.">
   <link rel="canonical" href="https://ad7np.us/ww7ats/">
   <title>WW7ATS Downloads | AD7NP</title>
   <style>
@@ -204,7 +204,7 @@
       <div>
         <div class="eyebrow"><span class="dot"></span> Cross-platform release</div>
         <h1>WW7ATS<span>Amateur television, made simple.</span></h1>
-        <p class="lead">Watch the WW7ATS live feed and transmit camera video to the Western Washington Amateur Television Society repeater from one focused app across Windows, Linux, macOS, iPhone, iPad, and Android.</p>
+        <p class="lead">Watch the WW7ATS live feed and transmit to the Western Washington Amateur Television Society repeater. On Windows, choose the exact camera and microphone, or grab an application window to share on air.</p>
         <div class="actions">
           <a class="button primary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-x64-setup.exe" download>⬇ Download for Windows</a>
           <a class="button secondary" href="#downloads">Other platforms</a>
@@ -248,6 +248,42 @@
             <img src="/ww7ats/screenshots/ww7ats-v2.2.21-settings.png" alt="WW7ATS version 2.2.21 station settings for callsign, secure stream key, transmit quality, automatic Morse identification, and callsign overlay" width="828" height="1800" loading="lazy">
             <figcaption><strong>Station settings</strong>Configure your licensed callsign, secure stream key, transmit quality, CW identification, and callsign overlay.</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="windows-capture">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Choose exactly what Windows sends.</h2>
+          <p>WW7ATS v2.2.21 separates the video source, audio source, and shared program content. Set the devices once, preview the result, and switch from your camera to another application's window without rebuilding the station.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">CAM</div>
+            <h3>Select a camera</h3>
+            <p>Open <strong>Settings</strong>, choose any discovered Windows camera, and use <strong>Refresh devices</strong> after connecting a new webcam or capture interface. WW7ATS remembers the selection and shows a local preview before PTT.</p>
+          </article>
+          <article class="card">
+            <div class="icon">MIC</div>
+            <h3>Select a microphone</h3>
+            <p>Choose the microphone independently from the camera and adjust its saved per-device gain. Your selected microphone remains live while you transmit the camera, a video clip, or a shared window.</p>
+          </article>
+          <article class="card">
+            <div class="icon">WIN</div>
+            <h3>Grab a window to share</h3>
+            <p>Press the screen-share button and choose <strong>Click the window to share</strong>, then click a browser, slide deck, or other application. The window becomes the full-frame program while your live camera stays in picture-in-picture.</p>
+          </article>
+        </div>
+        <div class="note control-list">
+          <h3>Windows sharing workflow</h3>
+          <ol>
+            <li>Open the gear menu, select the camera and microphone, then save.</li>
+            <li>Confirm the camera preview and microphone level before transmitting.</li>
+            <li>For an application demo, press the screen-share button and either click the target window or choose it from the window picker.</li>
+            <li>Press PTT. Press the screen-share button again to return to the camera.</li>
+          </ol>
+          <div class="warning"><strong>Window-share behavior:</strong> WW7ATS uses Windows Graphics Capture when available, restores a minimized window before sharing it, and repeats the last frame when an idle window is not repainting. Close the shared application or stop sharing to return to the camera.</div>
         </div>
       </div>
     </section>
@@ -334,7 +370,7 @@
         </div>
         <div class="grid">
           <article class="card"><div class="icon">▶</div><h3>Live playback</h3><p>Monitor the incoming WW7ATS HLS feed in the same app used for transmission.</p></article>
-          <article class="card"><div class="icon">◉</div><h3>Camera preview</h3><p>Select a DirectShow camera and microphone, preview locally, then transmit when ready.</p></article>
+          <article class="card"><div class="icon">◉</div><h3>Windows source selection</h3><p>Choose the camera and microphone independently, then share the camera or grab an application window for the outgoing program.</p></article>
           <article class="card"><div class="icon">PTT</div><h3>Push to talk</h3><p>Start and stop an RTMP transmission with clear connection and on-air state.</p></article>
           <article class="card"><div class="icon">▧</div><h3>Slideshow + PiP</h3><p>Share photos while keeping the camera visible in picture-in-picture.</p></article>
           <article class="card"><div class="icon">−·−·</div><h3>CW identification</h3><p>Generate the operator’s callsign identification as part of the outgoing program.</p></article>
@@ -360,11 +396,11 @@
           </article>
           <article class="card guide-step">
             <h3>Prepare video and audio</h3>
-            <p>Enable the camera and confirm the local preview. Desktop builds let you select capture devices; use the repeater downlink to monitor activity before transmitting.</p>
+            <p>On Windows, open Settings to select the camera and microphone separately and adjust microphone gain. Refresh the device list after connecting new hardware, then confirm the local preview before transmitting.</p>
           </article>
           <article class="card guide-step">
             <h3>Choose your program</h3>
-            <p>Send live camera video or use the media controls for a photo slideshow, a video clip, a shared application window, or a temporary text overlay where supported.</p>
+            <p>Send live camera video or use the media controls for a photo slideshow, video clip, or temporary text overlay. On Windows, press screen share and click the application window you want to put on air.</p>
           </article>
           <article class="card guide-step">
             <h3>Transmit with PTT</h3>
@@ -379,8 +415,9 @@
           <h3>Controls at a glance</h3>
           <ul class="requirements">
             <li><strong>Speaker:</strong> mute or restore the repeater downlink audio.</li>
-            <li><strong>Camera:</strong> enable the live camera and use picture-in-picture during slides.</li>
-            <li><strong>Photos / video / window share:</strong> select alternate program material; availability depends on platform.</li>
+            <li><strong>Camera:</strong> enable the selected live camera and keep it in picture-in-picture during slides, video, or window sharing.</li>
+            <li><strong>Screen share:</strong> on Windows, click the application window to grab it for the broadcast; press again to stop sharing.</li>
+            <li><strong>Photos / video:</strong> select alternate program material; availability depends on platform.</li>
             <li><strong>Gear:</strong> callsign, secure stream key, quality, CW ID, and callsign-overlay settings.</li>
             <li><strong>PTT:</strong> start or stop the outgoing ATV transmission.</li>
           </ul>
