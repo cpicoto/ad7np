@@ -206,10 +206,10 @@
         <h1>WW7ATS<span>Amateur television, made simple.</span></h1>
         <p class="lead">Watch the WW7ATS live feed and transmit to the Western Washington Amateur Television Society repeater. On Windows, choose the exact camera and microphone, or grab an application window to share on air.</p>
         <div class="actions">
-          <a class="button primary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-x64-setup.exe" download>⬇ Download for Windows</a>
+          <a class="button primary" href="/ww7ats/v2.2.22/ww7ats-flutter-windows-x64-setup.exe" download>⬇ Download for Windows</a>
           <a class="button secondary" href="#downloads">Other platforms</a>
         </div>
-        <p class="meta">Windows 10/11 · x64 · Release 2.2.21 · 70.6 MiB installer</p>
+        <p class="meta">Windows 10/11 · x64 · Release 2.2.22 · 70.6 MiB installer</p>
       </div>
 
       <div class="screen" aria-label="Stylized WW7ATS application preview">
@@ -256,7 +256,7 @@
       <div class="wrap">
         <div class="section-title">
           <h2>Choose exactly what Windows sends.</h2>
-          <p>WW7ATS v2.2.21 separates the video source, audio source, and shared program content. Set the devices once, preview the result, and switch from your camera to another application's window without rebuilding the station.</p>
+          <p>WW7ATS v2.2.22 separates the video source, audio source, and shared program content. Set the devices once, preview the result, and switch from your camera to another application's window without rebuilding the station.</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -284,6 +284,7 @@
             <li>Press PTT. Press the screen-share button again to return to the camera.</li>
           </ol>
           <div class="warning"><strong>Window-share behavior:</strong> WW7ATS uses Windows Graphics Capture when available, restores a minimized window before sharing it, and repeats the last frame when an idle window is not repainting. Close the shared application or stop sharing to return to the camera.</div>
+          <div class="warning"><strong>New in v2.2.22:</strong> redacted diagnostics now record each publisher startup phase—configuration, audio, transport, camera relay, FFmpeg launch, first frame, and confirmed streaming—with elapsed timing. If a connection times out, the app reports the last safe phase without exposing the stream key.</div>
         </div>
       </div>
     </section>
@@ -292,38 +293,38 @@
       <div class="wrap">
         <div class="section-title">
           <h2>Downloads for every platform.</h2>
-          <p>The Windows x64 installer above is the recommended desktop build. The current Windows and Linux Flutter packages below are exact assets from the private WW7ATS v2.2.21 GitHub release. Android uses Google Play testing, while macOS and iPhone/iPad use the official TestFlight channel. Older native alternatives remain available only where the current release does not provide that platform.</p>
+          <p>The Windows x64 installer above is the recommended desktop build. The current Windows and Linux Flutter packages below are exact assets from the private WW7ATS v2.2.22 GitHub release. Android uses Google Play testing, while macOS and iPhone/iPad use the official TestFlight channel. Older native alternatives remain available only where the current release does not provide that platform.</p>
         </div>
         <div class="download-grid">
           <article class="card download-card">
             <div class="icon">WIN</div><h3>Windows x64 portable</h3>
-            <p class="platform-meta">Flutter 2.2.21 (build 24) · x64 ZIP · 98.6 MiB</p>
+            <p class="platform-meta">Flutter 2.2.22 (build 25) · x64 ZIP · 98.6 MiB</p>
             <p>The same app as the installer, packaged for extraction and direct launch.</p>
-            <a class="button secondary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-x64.zip" download>Download portable ZIP</a>
-            <details><summary>SHA-256</summary><code>38d66dbfbf8d6389029884c1cca6c71fb0648e85b300a5a445f3bcd508bc5483</code></details>
+            <a class="button secondary" href="/ww7ats/v2.2.22/ww7ats-flutter-windows-x64.zip" download>Download portable ZIP</a>
+            <details><summary>SHA-256</summary><code>2cd1f1fc53745a73df22edbb31dccd16a31da6d8591398ef82e6b298ca1a5e35</code></details>
           </article>
           <article class="card download-card">
             <div class="icon">MSIX</div><h3>Windows x64 MSIX</h3>
-            <p class="platform-meta">Flutter 2.2.21 (build 24) · unsigned MSIX · 100.0 MiB</p>
+            <p class="platform-meta">Flutter 2.2.22 (build 25) · unsigned MSIX · 100.0 MiB</p>
             <p>Developer MSIX package for Intel and AMD 64-bit PCs. It requires trusted signing or developer-side installation.</p>
-            <a class="button secondary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-x64.msix" download>Download x64 MSIX</a>
-            <details><summary>SHA-256</summary><code>1bbaff562ad4d0df4fabfb8ec662090d12e1f68d3c4f108691ff6a5054426fe6</code></details>
+            <a class="button secondary" href="/ww7ats/v2.2.22/ww7ats-flutter-windows-x64.msix" download>Download x64 MSIX</a>
+            <details><summary>SHA-256</summary><code>13cd68daf5570752c1f8e6756b0d3a45e8994b667c9cc7bd7f53d29ff327e972</code></details>
           </article>
           <article class="card download-card">
             <div class="icon">ARM</div><h3>Windows ARM64</h3>
-            <p class="platform-meta">Flutter 2.2.21 (build 24) · ARM64 · 53.5 MiB installer / 77.1 MiB ZIP</p>
+            <p class="platform-meta">Flutter 2.2.22 (build 25) · ARM64 · 53.5 MiB installer / 77.1 MiB ZIP</p>
             <p>Native ARM64 build for Windows on Arm devices. Both packages are unsigned.</p>
-            <a class="button secondary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-arm64-setup.exe" download>Download ARM64 installer</a>
-            <a class="button secondary" href="/ww7ats/v2.2.21/ww7ats-flutter-windows-arm64.zip" download>Download ARM64 ZIP</a>
-            <details><summary>Installer SHA-256</summary><code>502b3b8ebcdc964191cf3bdc0334cebec48439166b0cba58627d05e24c2766bd</code></details>
-            <details><summary>ZIP SHA-256</summary><code>7d712f6dc199951df9baee00cf39171576cf9020a006d353e8e247080364e7c7</code></details>
+            <a class="button secondary" href="/ww7ats/v2.2.22/ww7ats-flutter-windows-arm64-setup.exe" download>Download ARM64 installer</a>
+            <a class="button secondary" href="/ww7ats/v2.2.22/ww7ats-flutter-windows-arm64.zip" download>Download ARM64 ZIP</a>
+            <details><summary>Installer SHA-256</summary><code>25adce2cc27fe4f2c7411ca0923836ca53382831f08cdef41f8d85e5ebb5371a</code></details>
+            <details><summary>ZIP SHA-256</summary><code>d0721a2c7c09048107b8d09e0b79c8fdbb20b0fcf0ae55ea9c24d124bafc6df6</code></details>
           </article>
           <article class="card download-card">
             <div class="icon">TGZ</div><h3>Linux x64</h3>
-            <p class="platform-meta">Flutter 2.2.21 (build 24) · x86-64 tar.gz · 18.8 MiB</p>
+            <p class="platform-meta">Flutter 2.2.22 (build 25) · x86-64 tar.gz · 18.8 MiB</p>
             <p>Extractable desktop build for 64-bit Intel and AMD Linux systems.</p>
-            <a class="button secondary" href="/ww7ats/v2.2.21/ww7ats-flutter-linux-x64.tar.gz" download>Download Linux archive</a>
-            <details><summary>SHA-256</summary><code>af28e798a0c52b9aedb1b70415b241d3e228b2360b788499c1c229321ffee596</code></details>
+            <a class="button secondary" href="/ww7ats/v2.2.22/ww7ats-flutter-linux-x64.tar.gz" download>Download Linux archive</a>
+            <details><summary>SHA-256</summary><code>101f5c001ce1611f481ef23837e194d7d0cc02ff4a668822ad46b92fcf0f9513</code></details>
           </article>
           <article class="card download-card">
             <div class="icon">DEB</div><h3>Linux ARM64</h3>
@@ -358,7 +359,7 @@
             <details><summary>SHA-256</summary><code>17512e9676d17740bef8e71a9e29254ad934a00d3b133b1691a288a11a025358</code></details>
           </article>
         </div>
-        <div class="warning build-note"><strong>Release metadata note:</strong> Windows and Linux x64 downloads are Flutter v2.2.21 (build 24). Android installation is provided through Google Play testing; macOS and iPhone/iPad installation is provided through the official TestFlight channel. Windows installers, ZIPs, and MSIX are unsigned. Linux ARM64 and tvOS remain at v2.2.0 because the current Flutter release does not include replacements for them.</div>
+        <div class="warning build-note"><strong>Release metadata note:</strong> Windows and Linux x64 downloads are Flutter v2.2.22 (build 25). Android installation is provided through Google Play testing; macOS and iPhone/iPad installation is provided through the official TestFlight channel. Windows installers, ZIPs, and MSIX are unsigned. Linux ARM64 and tvOS remain at v2.2.0 because the current Flutter release does not include replacements for them.</div>
       </div>
     </section>
 
