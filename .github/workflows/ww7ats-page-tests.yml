@@ -1,0 +1,20 @@
+name: WW7ATS download page tests
+
+on:
+  pull_request:
+    paths: ['ww7ats/**', '.github/workflows/ww7ats-page-tests.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test ww7ats/tests/
