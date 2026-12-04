@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlutoSky R2 DVB-T SDR — AD7NP</title>
+  <meta name="description" content="AD7NP's PlutoSky R2 DVB-T work: a full-duplex 2K DVB-T transceiver integrated into Tezuka firmware with FPGA signal processing, safe RF control, network ingest, pairing, and a browser dashboard.">
+  <meta name="theme-color" content="#07101a">
+  <link rel="canonical" href="https://ad7np.us/DVB-T_SDR/">
+  <meta property="og:title" content="PlutoSky R2 DVB-T SDR — AD7NP">
+  <meta property="og:description" content="FPGA, embedded Linux, RF control, and a complete browser workflow on one PlutoSky R2.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ad7np.us/DVB-T_SDR/">
+  <meta property="og:image" content="https://ad7np.us/DVB-T_SDR/plutosky-dashboard.png">
+  <style>
+    :root {
+      --bg:#050b12; --panel:#0a1420; --panel2:#0d1b29; --line:#1b3447;
+      --text:#eef8ff; --muted:#91a8b9; --cyan:#62e5ff; --mint:#25d0a6;
+      --gold:#ffca57; --pink:#ff6d9f; --max:1180px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(98,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(98,229,255,.03) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-2}
+    body:after{content:"";position:fixed;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(31,160,190,.18),transparent 65%);top:-360px;right:-250px;z-index:-1;pointer-events:none}
+    a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.hero-grid>*,.section-head>*,.feature-grid>*,.pairing>*,.build>*,.credits-grid>*{min-width:0}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(5,11,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(98,229,255,.12)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}.brand{text-decoration:none;font-weight:800;letter-spacing:.16em}.brand b{color:var(--cyan)}
+    .navlinks{display:flex;gap:24px;align-items:center}.navlinks a{text-decoration:none;color:var(--muted);font-size:.86rem}.navlinks a:hover{color:var(--text)}
+    .github{border:1px solid var(--line);border-radius:999px;padding:8px 14px!important;color:var(--text)!important}
+    .hero{padding:100px 0 70px;min-height:780px;display:grid;align-items:center}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+    .eyebrow{font:700 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--mint);text-transform:uppercase;margin-bottom:22px}
+    h1{font-size:clamp(3.1rem,7vw,6.7rem);line-height:.91;letter-spacing:-.065em;margin:0 0 28px;max-width:760px}.gradient{background:linear-gradient(110deg,var(--text) 10%,var(--cyan) 52%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:clamp(1.08rem,2vw,1.34rem);color:#b9cad6;max-width:680px;margin:0 0 34px}.actions{display:flex;flex-wrap:wrap;gap:12px}
+    .button{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:750;font-size:.92rem;padding:13px 18px;border-radius:10px;border:1px solid var(--line);background:rgba(13,27,41,.72)}.button.primary{background:var(--cyan);color:#031019;border-color:var(--cyan)}.button:hover{transform:translateY(-2px);transition:.2s}
+    .status{margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font:600 .78rem ui-monospace,SFMono-Regular,Menlo,monospace}.status span:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--mint);margin-right:8px;box-shadow:0 0 12px var(--mint)}
+    .scope{position:relative;width:100%;min-width:0;aspect-ratio:1/1;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle at center,rgba(98,229,255,.11),transparent 55%),repeating-radial-gradient(circle at center,transparent 0 58px,rgba(98,229,255,.08) 59px 60px);overflow:hidden;box-shadow:0 0 100px rgba(36,172,207,.12) inset}
+    .scope:before,.scope:after{content:"";position:absolute;background:rgba(98,229,255,.13)}.scope:before{width:1px;top:4%;bottom:4%;left:50%}.scope:after{height:1px;left:4%;right:4%;top:50%}.trace{position:absolute;inset:19% 7% 24%;width:86%;height:57%;filter:drop-shadow(0 0 10px rgba(98,229,255,.8))}.scope-label{position:absolute;left:10%;bottom:10%;font:600 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);letter-spacing:.1em}.scope-chip{position:absolute;right:9%;top:10%;padding:8px 11px;border:1px solid rgba(37,208,166,.45);border-radius:999px;color:var(--mint);font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(5,11,18,.75)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{padding:34px 24px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font-size:1.7rem;letter-spacing:-.03em}.metric span{color:var(--muted);font-size:.82rem}
+    section{padding:92px 0}.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:end;margin-bottom:46px}.kicker{font:700 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}.section-head h2{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.05em;margin:0}.section-head p{color:var(--muted);font-size:1.05rem;margin:12px 0 0;max-width:700px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(13,27,41,.9),rgba(7,16,26,.9));border:1px solid var(--line);border-radius:18px;padding:27px;min-height:235px}.num{color:var(--cyan);font:700 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}.card h3{font-size:1.25rem;margin:35px 0 10px}.card p{color:var(--muted);margin:0;font-size:.94rem}.card.accent{border-color:rgba(37,208,166,.42)}
+    .architecture{background:linear-gradient(180deg,transparent,rgba(8,22,34,.6),transparent)}.diagram{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 34px 100px rgba(0,0,0,.35)}
+    .feature-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.shot{background:#07101a;border:1px solid var(--line);border-radius:20px;overflow:hidden}.shot img{display:block;width:100%;height:auto}.shot figcaption{padding:16px 20px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line)}
+    .stack{display:grid;gap:18px}.mini{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px}.mini h3{margin:0 0 8px}.mini p{margin:0;color:var(--muted);font-size:.93rem}.tag{display:inline-flex;margin-bottom:20px;font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);border:1px solid rgba(255,202,87,.35);border-radius:999px;padding:5px 9px}
+    .pairing{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.pair-card{max-width:470px;margin:auto;background:#11151a;border:1px solid #33404b;border-radius:18px;padding:28px;box-shadow:0 28px 80px rgba(0,0,0,.5)}.pair-card .code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:26px 0}.pair-card .code i{height:58px;border:1px solid #344552;background:#080c10;border-radius:9px;display:grid;place-items:center;color:var(--cyan);font:800 1.55rem ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal}.pair-card small{color:var(--muted)}
+    .checklist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:13px}.checklist li{color:#b9cad6}.checklist li:before{content:"✓";color:var(--mint);font-weight:900;margin-right:12px}
+    .build{display:grid;grid-template-columns:1fr 1fr;gap:20px}.terminal{background:#03070b;border:1px solid var(--line);border-radius:18px;overflow:hidden}.terminal-bar{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font:600 .72rem ui-monospace,SFMono-Regular,Menlo,monospace}.terminal pre{margin:0;padding:30px;white-space:pre-wrap;color:#d6f7ff;font:500 .9rem/1.9 ui-monospace,SFMono-Regular,Menlo,monospace}.terminal b{color:var(--mint)}
+    .note{border:1px solid rgba(255,202,87,.35);background:rgba(255,202,87,.06);border-radius:18px;padding:28px}.note h3{color:var(--gold);margin:0 0 12px}.note p{color:#c5c0ae;margin:0 0 12px}.note p:last-child{margin:0}
+    .credits{border-top:1px solid var(--line)}.credits-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.credit{padding:24px 0;border-bottom:1px solid var(--line)}.credit strong{display:block;margin-bottom:4px}.credit span{color:var(--muted);font-size:.92rem}
+    footer{border-top:1px solid var(--line);padding:36px 0 55px;color:var(--muted);font-size:.84rem}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-row a{text-decoration:none;color:var(--text)}
+    @media(max-width:900px){.hero{padding-top:65px;min-height:auto}.hero-grid,.section-head,.feature-grid,.pairing,.build,.credits-grid{grid-template-columns:1fr}.scope{max-width:580px;margin:auto}.cards{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.navlinks a:not(.github){display:none}}
+    @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.hero{padding:58px 0}.hero-grid{gap:44px}h1{font-size:3.45rem}.cards{grid-template-columns:1fr}.metrics{margin-top:25px}.metric{padding:22px 16px}.metric strong{font-size:1.35rem}.section-head h2{font-size:2.65rem}section{padding:66px 0}.pair-card{padding:20px}.pair-card .code i{height:48px}.footer-row{align-items:flex-start;flex-direction:column}.actions{display:grid}.button{justify-content:center;width:100%}.scope{max-width:100%}.lead,h1{overflow-wrap:anywhere}}
+    @media(prefers-reduced-motion:no-preference){.trace path{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 3s ease forwards}.scope{animation:float 7s ease-in-out infinite}@keyframes draw{to{stroke-dashoffset:0}}@keyframes float{50%{transform:translateY(-8px)}}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><b>AD7NP</b> / DVB-T SDR</a>
+      <nav class="navlinks" aria-label="Page navigation">
+        <a href="#work">The work</a><a href="#system">System</a><a href="#build">Build</a>
+        <a class="github" href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">AD7NP lab notes · FPGA + embedded Linux + RF</div>
+          <h1>A DVB-T station <span class="gradient">inside the SDR.</span></h1>
+          <p class="lead">I am integrating a complete 2K DVB-T receiver and transmitter into the PlutoSky R2: FPGA signal processing, dual-port RF control, network video ingest, safety logic, discovery, pairing, and a browser-based operating console—on one Zynq-7020 board.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">Explore the source <span>↗</span></a>
+            <a class="button" href="https://github.com/cpicoto/tezuka_fw/blob/feat/plutoskyr2-dvbt/doc/plutoskyr2_dvbt.md" target="_blank" rel="noopener">Technical notes</a>
+          </div>
+          <div class="status"><span>v2.0.0 branch</span><span>running on PlutoSky R2</span><span>GPL-3.0-or-later</span></div>
+        </div>
+        <div class="scope" aria-label="Stylized DVB-T spectrum">
+          <div class="scope-chip">DVB-T · 2K OFDM</div>
+          <svg class="trace" viewBox="0 0 600 290" aria-hidden="true"><path d="M0 245 C35 244 46 237 70 240 C92 241 102 238 122 240 L145 239 L150 98 L165 92 L178 104 L196 95 L211 101 L226 90 L243 100 L258 92 L276 103 L291 94 L310 101 L325 91 L342 99 L358 93 L374 102 L391 94 L407 99 L425 91 L441 102 L457 93 L474 98 L488 92 L501 101 L518 96 L530 103 L535 240 C558 239 570 241 600 240" fill="rgba(98,229,255,.08)" stroke="#62e5ff" stroke-width="4" stroke-linejoin="round"/></svg>
+          <div class="scope-label">70 MHz–6 GHz · RX1/RX2 · TX1/TX2</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics">
+      <div class="metric"><strong>Zynq-7020</strong><span>FPGA + dual-core ARM</span></div>
+      <div class="metric"><strong>AD9361</strong><span>2× receive · 2× transmit</span></div>
+      <div class="metric"><strong>DVB-T 2K</strong><span>In-fabric FEC and OFDM</span></div>
+      <div class="metric"><strong>SD-only</strong><span>Risk-contained development image</span></div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">The work</div></div>
+          <div><h2>Turning an SDR board into a practical DATV appliance.</h2><p>The goal is not merely to demonstrate a DVB-T core. It is to make the whole station usable: boot it, discover it, pair a controller, select RF ports, receive a transport stream, or push video directly into the transmitter.</p></div>
+        </div>
+        <div class="cards">
+          <article class="card accent"><div class="num">01 / BOARD</div><h3>PlutoSky R2 integration</h3><p>A dedicated <code>plutoskyr2_dvbt</code> Buildroot target boots the DVB-T FPGA image, enables the software stack, selects 2R2T mode, and packages the complete system for SD-card boot.</p></article>
+          <article class="card"><div class="num">02 / RF</div><h3>Dual-port switching</h3><p>Independent RX1/RX2 and TX1/TX2 selection makes the two-channel AD9361 useful in a real repeater and bench environment instead of locking the design to one RF path.</p></article>
+          <article class="card"><div class="num">03 / SAFETY</div><h3>Mute first, transmit deliberately</h3><p>Both transmitter outputs are muted before services start and remain muted at idle—important on PlutoSky R2 hardware with an always-on PA and an active TX LO at boot.</p></article>
+          <article class="card"><div class="num">04 / TRANSPORT</div><h3>Repeater-aware MPEG-TS</h3><p>The stack adds a repeater multiplexer, DVB service-information tables, callsign injection, stream-key-protected RTMP ingest, and UDP/TCP/WebSocket paths.</p></article>
+          <article class="card"><div class="num">05 / TELEMETRY</div><h3>Performance you can see</h3><p>Runtime counters expose throughput, FEC behavior, transport-stream health, RF state, and transmitter safety timers to the web interface and companion applications.</p></article>
+          <article class="card"><div class="num">06 / DISCOVERY</div><h3>Pair once, then operate</h3><p>SSDP discovery and device pairing replace cloud accounts. A local one-time code grants a permanent device token; stored tokens are hashed and can be individually revoked.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture" id="system">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Signal path</div></div><div><h2>One board. The entire chain.</h2><p>The ARM side handles control, networking, MPEG transport, authentication, and the UI. The FPGA side performs the deterministic DVB-T work—from coding and interleaving through OFDM—and the AD9361 takes it to RF.</p></div></div>
+        <img class="diagram" src="architecture.svg" alt="Architecture diagram showing network ingest, Linux daemons, FPGA DVB-T cores and the AD9361 RF transceiver">
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Operator experience</div></div><div><h2>Control surfaces built into Tezuka.</h2><p>The firmware exposes dedicated Receiver, Transmitter, and Webcam pages inside the existing Tezuka dashboard. No separate PC application is required for basic operation.</p></div></div>
+        <div class="feature-grid">
+          <figure class="shot"><img src="plutosky-dashboard.png" width="1600" height="1000" loading="lazy" alt="Tezuka dashboard running on the PlutoSky R2 with DVB-T Transmitter, Receiver and Webcam applications"><figcaption>Live hardware: the Tezuka dashboard on AD7NP’s PlutoSky R2. The DVB-T applications appear natively alongside spectrum, RF, network, and diagnostic tools.</figcaption></figure>
+          <div class="stack">
+            <article class="mini"><span class="tag">RX · :8088</span><h3>DVB-T Receiver</h3><p>Tuning, bandwidth, FEC, guard interval, RF input, gain control, transport-stream playback, and live decoder statistics.</p></article>
+            <article class="mini"><span class="tag">TX · :8089</span><h3>DVB-T Transmitter</h3><p>Frequency, 2/6/7/8 MHz channels, modulation, FEC, guard interval, attenuation, digital gain, SDT identity, and explicit arm/stop controls.</p></article>
+            <article class="mini"><span class="tag">VIDEO · BROWSER</span><h3>Webcam to RF</h3><p>An in-browser H.264 encoder can send camera and microphone media directly to the board. RTMP, UDP, TCP, and WebSocket ingest support external production tools too.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap pairing">
+        <div>
+          <div class="kicker">Local-first access control</div>
+          <h2 style="font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;letter-spacing:-.05em;margin:16px 0 22px">No accounts. No cloud. Pair the device you trust.</h2>
+          <p style="color:var(--muted);font-size:1.05rem">The first controller pairs directly. Later browsers and apps use a rotating six-digit code shown by the board. Each controller receives its own token, so access can be revoked without changing every other device.</p>
+          <ul class="checklist"><li>SHA-256 token hashes stored on the SD card</li><li>Up to 16 independently managed controllers</li><li>One-time code rotates every 10 minutes</li><li>RTMP ingest protected separately by stream key</li></ul>
+        </div>
+        <div class="pair-card" aria-label="Example pairing card">
+          <div class="tag">PLUTOSKY R2 · LOCAL PAIRING</div>
+          <h3 style="font-size:1.5rem;margin:0 0 8px">Pair this controller</h3>
+          <small>Enter the one-time code shown by the board.</small>
+          <div class="code" aria-hidden="true"><i>7</i><i>3</i><i>1</i><i>9</i><i>4</i><i>2</i></div>
+          <div class="button primary" style="display:flex;justify-content:center">Pair securely</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Build &amp; boot</div></div><div><h2>A separate image for deliberate experimentation.</h2><p>The DVB-T variant is intentionally SD-only. It leaves the standard PlutoSky R2 image available and avoids squeezing an FFmpeg-capable root filesystem into the QSPI budget.</p></div></div>
+        <div class="build">
+          <div class="terminal"><div class="terminal-bar">TEZUKA_FW / FEAT/PLUTOSKYR2-DVBT</div><pre><b>$</b> git clone https://github.com/cpicoto/tezuka_fw
+<b>$</b> cd tezuka_fw
+<b>$</b> git switch feat/plutoskyr2-dvbt
+<b>$</b> ./getbuildroot.sh
+<b>$</b> ./build.sh plutoskyr2_dvbt
+
+<span style="color:#7f98aa"># Copy images/sdimg/* to a FAT32 SD card.</span></pre></div>
+          <aside class="note"><h3>Before upgrading an older Tezuka image</h3><p>Very old images may leave a valid but incompatible U-Boot environment in QSPI. Follow the branch’s installation notes before the first boot; do not blindly flash the generated files.</p><p>Ethernet identity is derived from the serial stored in <code>/mnt/jffs2/serial.txt</code>. Cloned flash images must not share that serial, or they will generate the same MAC address.</p><p><a href="https://github.com/cpicoto/tezuka_fw/blob/feat/plutoskyr2-dvbt/doc/plutoskyr2_dvbt.md" target="_blank" rel="noopener">Read the complete installation notes ↗</a></p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Credits</div></div><div><h2>Built by an open-source radio community.</h2><p>This page describes my integration work, but the DVB-T system is a collaboration with deep roots in several excellent projects.</p></div></div>
+        <div class="credits-grid">
+          <div><div class="credit"><strong>Wade, W7ITL · ne0phaze</strong><span>Creator and maintainer of the WW7ATS DVB-T FPGA cores, RX/TX daemons, web applications, FEC path, and safety framework.</span></div><div class="credit"><strong>Carlos, AD7NP · cpicoto</strong><span>PlutoSky R2 integration, dual-port RF switching, safe mute behavior, telemetry API, repeater mux/SI tables, SSDP discovery, board variants, and Tezuka integration.</span></div></div>
+          <div><div class="credit"><strong>Evariste, F5OEO · Tezuka firmware</strong><span>The universal SDR firmware, Buildroot platform, and dashboard that make this integrated image possible.</span></div><div class="credit"><strong>Daniel, EA4GPZ · Maia SDR</strong><span>The Maia-SDR FPGA and web foundation, alongside Analog Devices HDL/libiio, GNU Radio gr-dtv, FFmpeg, mpegts.js, and minih264e.</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><div>AD7NP · Carlos Picoto · Amateur Extra</div><div><a href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">Source</a> &nbsp;·&nbsp; <a href="https://www.qrz.com/db/AD7NP" target="_blank" rel="noopener">QRZ</a> &nbsp;·&nbsp; <a href="/">Home</a></div></div></footer>
+</body>
+</html>

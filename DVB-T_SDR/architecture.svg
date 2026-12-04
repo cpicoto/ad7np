@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">PlutoSky R2 DVB-T architecture</title>
+  <desc id="desc">Network video enters through RTMP, UDP, TCP, or WebSocket, passes through Linux daemons and FPGA DVB-T processing, then the AD9361 radio transmits or receives over RF.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a2a"/><stop offset="1" stop-color="#07101a"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b42"/><stop offset="1" stop-color="#0c1a29"/></linearGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#25d0a6"/><stop offset=".55" stop-color="#62e5ff"/><stop offset="1" stop-color="#ffca57"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5ff"/></marker>
+    <style>
+      .t{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#eaf7ff}.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8da7bb}.h{font-weight:700;font-size:23px}.s{font-size:14px}.box{fill:url(#chip);stroke:#26465f;stroke-width:2}.lane{fill:none;stroke:#62e5ff;stroke-width:3;marker-end:url(#arrow)}.soft{fill:#62e5ff}.rf{fill:#ffca57}.safe{fill:#25d0a6}
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="28" fill="url(#bg)"/>
+  <path d="M45 76 H1155" stroke="#183046"/><path d="M45 484 H1155" stroke="#183046"/>
+  <text x="55" y="54" class="m s">END-TO-END SIGNAL PATH · PLUTOSKY R2</text>
+
+  <rect x="55" y="135" width="210" height="265" rx="20" class="box"/>
+  <circle cx="96" cy="180" r="13" class="soft" filter="url(#glow)"/>
+  <text x="125" y="188" class="t h">Network ingest</text>
+  <text x="82" y="245" class="m s">RTMP :1935</text><text x="82" y="278" class="m s">UDP / TCP :5000</text><text x="82" y="311" class="m s">WebSocket /ws/tx</text><text x="82" y="344" class="m s">Browser H.264</text>
+  <text x="82" y="378" class="t s">Stream-key protected</text>
+
+  <rect x="355" y="95" width="285" height="350" rx="20" class="box"/>
+  <text x="385" y="145" class="m s">ZYNQ-7020 · ARM / LINUX</text>
+  <text x="385" y="187" class="t h">DVB-T daemons</text>
+  <rect x="385" y="222" width="225" height="50" rx="10" fill="#102a38" stroke="#25d0a6"/><text x="406" y="253" class="t s">RX daemon · :8088</text>
+  <rect x="385" y="289" width="225" height="50" rx="10" fill="#10283a" stroke="#62e5ff"/><text x="406" y="320" class="t s">TX daemon · :8089</text>
+  <rect x="385" y="356" width="225" height="50" rx="10" fill="#242313" stroke="#ffca57"/><text x="406" y="387" class="t s">Pairing + SSDP + SI</text>
+
+  <rect x="730" y="95" width="250" height="350" rx="20" class="box"/>
+  <text x="760" y="145" class="m s">ZYNQ-7020 · FPGA</text>
+  <text x="760" y="187" class="t h">DVB-T 2K cores</text>
+  <text x="760" y="233" class="m s">Energy dispersal</text><text x="760" y="265" class="m s">RS(204,188) + FEC</text><text x="760" y="297" class="m s">Interleaving + Viterbi</text><text x="760" y="329" class="m s">OFDM modulation</text><text x="760" y="361" class="m s">Polyphase 3× FIR</text>
+  <path d="M760 395 H943" stroke="url(#trace)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+
+  <rect x="1050" y="135" width="100" height="265" rx="20" class="box"/>
+  <text x="1100" y="180" class="m s" text-anchor="middle">AD9361</text>
+  <text x="1100" y="236" class="t h" text-anchor="middle">RX1</text><text x="1100" y="274" class="t h" text-anchor="middle">RX2</text>
+  <path d="M1074 304 H1126" stroke="#26465f"/>
+  <text x="1100" y="344" class="t h" text-anchor="middle">TX1</text><text x="1100" y="382" class="t h" text-anchor="middle">TX2</text>
+
+  <path d="M265 250 H350" class="lane"/><path d="M640 250 H725" class="lane"/><path d="M980 250 H1045" class="lane"/>
+  <path d="M1045 350 H985" class="lane"/><path d="M725 350 H645" class="lane"/>
+  <text x="300" y="229" class="m s">MPEG-TS</text><text x="660" y="229" class="m s">DMA</text><text x="992" y="229" class="m s">I/Q</text>
+
+  <circle cx="59" cy="508" r="6" class="safe"/><text x="76" y="514" class="t s">TX muted at boot and idle</text>
+  <circle cx="330" cy="508" r="6" class="soft"/><text x="347" y="514" class="t s">2R2T RF switching</text>
+  <circle cx="555" cy="508" r="6" class="rf"/><text x="572" y="514" class="t s">Full-duplex receive + transmit</text>
+  <text x="1140" y="514" class="m s" text-anchor="end">AD7NP · W7ITL · TEZUKA</text>
+</svg>
