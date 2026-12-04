@@ -1,51 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">PlutoSky R2 DVB-T architecture</title>
-  <desc id="desc">Network video enters through RTMP, UDP, TCP, or WebSocket, passes through Linux daemons and FPGA DVB-T processing, then the AD9361 radio transmits or receives over RF.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+  <title id="title">PlutoSky R2 end-to-end DVB-T architecture</title>
+  <desc id="desc">Separate transmit and receive signal paths connect network clients through Linux daemons and FPGA DVB-T 2K cores to the AD9361 radio, with a shared control and safety plane.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a2a"/><stop offset="1" stop-color="#07101a"/></linearGradient>
-    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b42"/><stop offset="1" stop-color="#0c1a29"/></linearGradient>
-    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#25d0a6"/><stop offset=".55" stop-color="#62e5ff"/><stop offset="1" stop-color="#ffca57"/></linearGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5ff"/></marker>
+    <marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62e5ff"/></marker>
+    <marker id="arrow-mint" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#25d0a6"/></marker>
     <style>
-      .t{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#eaf7ff}.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8da7bb}.h{font-weight:700;font-size:23px}.s{font-size:14px}.box{fill:url(#chip);stroke:#26465f;stroke-width:2}.lane{fill:none;stroke:#62e5ff;stroke-width:3;marker-end:url(#arrow)}.soft{fill:#62e5ff}.rf{fill:#ffca57}.safe{fill:#25d0a6}
+      .bg{fill:#07111a}.grid{stroke:#102534;stroke-width:1}.zone{fill:#0b1925;stroke:#234154;stroke-width:2}.zone-arm{fill:#0d1d2a;stroke:#2a566d}.zone-fpga{fill:#0d1b27;stroke:#356074}.zone-rf{fill:#111d22;stroke:#55704e}.zone-edge{fill:#0b1821;stroke:#2c4a5c}.support{fill:#0a171e;stroke:#24404c}
+      .title{font:800 30px Inter,Segoe UI,Arial,sans-serif;fill:#f0f9fd;letter-spacing:-.6px}.subtitle{font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#7f9aaa}.label{font:800 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#62e5ff;letter-spacing:1.8px}.lane-title{font:800 15px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px}.h{font:750 22px Inter,Segoe UI,Arial,sans-serif;fill:#edf8fc}.body{font:500 14px Inter,Segoe UI,Arial,sans-serif;fill:#9eb4c1}.mono{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#b4c8d2}.small{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#7893a2}.pill{fill:#102532;stroke:#315267}.pill-safe{fill:#102820;stroke:#2c745f}.pill-warn{fill:#292515;stroke:#896d2c}
+      .tx{fill:none;stroke:#62e5ff;stroke-width:4;marker-end:url(#arrow-cyan)}.rx{fill:none;stroke:#25d0a6;stroke-width:4;marker-end:url(#arrow-mint)}.divider{stroke:#1b3443;stroke-width:1}.cyan{fill:#62e5ff}.mint{fill:#25d0a6}.gold{fill:#ffca57}.white{fill:#edf8fc}
     </style>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" class="grid" fill="none"/></pattern>
   </defs>
-  <rect width="1200" height="560" rx="28" fill="url(#bg)"/>
-  <path d="M45 76 H1155" stroke="#183046"/><path d="M45 484 H1155" stroke="#183046"/>
-  <text x="55" y="54" class="m s">END-TO-END SIGNAL PATH · PLUTOSKY R2</text>
 
-  <rect x="55" y="135" width="210" height="265" rx="20" class="box"/>
-  <circle cx="96" cy="180" r="13" class="soft" filter="url(#glow)"/>
-  <text x="125" y="188" class="t h">Network ingest</text>
-  <text x="82" y="245" class="m s">RTMP :1935</text><text x="82" y="278" class="m s">UDP / TCP :5000</text><text x="82" y="311" class="m s">WebSocket /ws/tx</text><text x="82" y="344" class="m s">Browser H.264</text>
-  <text x="82" y="378" class="t s">Stream-key protected</text>
+  <rect width="1440" height="760" rx="28" class="bg"/>
+  <rect width="1440" height="760" rx="28" fill="url(#grid)" opacity=".55"/>
 
-  <rect x="355" y="95" width="285" height="350" rx="20" class="box"/>
-  <text x="385" y="145" class="m s">ZYNQ-7020 · ARM / LINUX</text>
-  <text x="385" y="187" class="t h">DVB-T daemons</text>
-  <rect x="385" y="222" width="225" height="50" rx="10" fill="#102a38" stroke="#25d0a6"/><text x="406" y="253" class="t s">RX daemon · :8088</text>
-  <rect x="385" y="289" width="225" height="50" rx="10" fill="#10283a" stroke="#62e5ff"/><text x="406" y="320" class="t s">TX daemon · :8089</text>
-  <rect x="385" y="356" width="225" height="50" rx="10" fill="#242313" stroke="#ffca57"/><text x="406" y="387" class="t s">Pairing + SSDP + SI</text>
+  <text x="60" y="62" class="label">PLUTOSKY R2 · END-TO-END SIGNAL PATH</text>
+  <text x="60" y="103" class="title">One board. Two directions. One protected control plane.</text>
+  <text x="60" y="132" class="subtitle">Network media ⇄ ARM/Linux ⇄ FPGA DVB-T 2K ⇄ AD9361 RF</text>
 
-  <rect x="730" y="95" width="250" height="350" rx="20" class="box"/>
-  <text x="760" y="145" class="m s">ZYNQ-7020 · FPGA</text>
-  <text x="760" y="187" class="t h">DVB-T 2K cores</text>
-  <text x="760" y="233" class="m s">Energy dispersal</text><text x="760" y="265" class="m s">RS(204,188) + FEC</text><text x="760" y="297" class="m s">Interleaving + Viterbi</text><text x="760" y="329" class="m s">OFDM modulation</text><text x="760" y="361" class="m s">Polyphase 3× FIR</text>
-  <path d="M760 395 H943" stroke="url(#trace)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- connectors behind the nodes -->
+  <path d="M305 271H380" class="tx"/><path d="M670 271H745" class="tx"/><path d="M1035 271H1110" class="tx"/>
+  <path d="M1110 458H1035" class="rx"/><path d="M745 458H670" class="rx"/><path d="M380 458H305" class="rx"/>
+  <text x="342" y="252" text-anchor="middle" class="small">H.264 / MPEG-TS</text>
+  <text x="708" y="252" text-anchor="middle" class="small">DMA</text>
+  <text x="1073" y="252" text-anchor="middle" class="small">I/Q</text>
+  <text x="1073" y="487" text-anchor="middle" class="small">I/Q</text>
+  <text x="708" y="487" text-anchor="middle" class="small">DMA</text>
+  <text x="342" y="487" text-anchor="middle" class="small">MPEG-TS</text>
 
-  <rect x="1050" y="135" width="100" height="265" rx="20" class="box"/>
-  <text x="1100" y="180" class="m s" text-anchor="middle">AD9361</text>
-  <text x="1100" y="236" class="t h" text-anchor="middle">RX1</text><text x="1100" y="274" class="t h" text-anchor="middle">RX2</text>
-  <path d="M1074 304 H1126" stroke="#26465f"/>
-  <text x="1100" y="344" class="t h" text-anchor="middle">TX1</text><text x="1100" y="382" class="t h" text-anchor="middle">TX2</text>
+  <!-- lane markers -->
+  <rect x="60" y="180" width="118" height="34" rx="17" class="pill"/><circle cx="81" cy="197" r="6" class="cyan"/><text x="98" y="202" class="lane-title cyan">TRANSMIT</text>
+  <rect x="60" y="368" width="118" height="34" rx="17" class="pill-safe"/><circle cx="81" cy="385" r="6" class="mint"/><text x="98" y="390" class="lane-title mint">RECEIVE</text>
 
-  <path d="M265 250 H350" class="lane"/><path d="M640 250 H725" class="lane"/><path d="M980 250 H1045" class="lane"/>
-  <path d="M1045 350 H985" class="lane"/><path d="M725 350 H645" class="lane"/>
-  <text x="300" y="229" class="m s">MPEG-TS</text><text x="660" y="229" class="m s">DMA</text><text x="992" y="229" class="m s">I/Q</text>
+  <!-- network / clients -->
+  <rect x="60" y="225" width="245" height="285" rx="20" class="zone zone-edge"/>
+  <text x="84" y="250" class="label">NETWORK EDGE</text>
+  <text x="84" y="286" class="h">Apps &amp; media</text>
+  <line x1="84" y1="310" x2="281" y2="310" class="divider"/>
+  <text x="84" y="340" class="mono">WW7ATS app</text>
+  <text x="84" y="367" class="mono">RTMP :1935</text>
+  <text x="84" y="394" class="mono">UDP / TCP :5000</text>
+  <text x="84" y="421" class="mono">WebSocket /ws/tx</text>
+  <line x1="84" y1="442" x2="281" y2="442" class="divider"/>
+  <text x="84" y="472" class="mono">stream.ts</text>
+  <text x="84" y="495" class="small">Browser · desktop · mobile</text>
 
-  <circle cx="59" cy="508" r="6" class="safe"/><text x="76" y="514" class="t s">TX muted at boot and idle</text>
-  <circle cx="330" cy="508" r="6" class="soft"/><text x="347" y="514" class="t s">2R2T RF switching</text>
-  <circle cx="555" cy="508" r="6" class="rf"/><text x="572" y="514" class="t s">Full-duplex receive + transmit</text>
-  <text x="1140" y="514" class="m s" text-anchor="end">AD7NP · W7ITL · TEZUKA</text>
+  <!-- ARM/Linux -->
+  <rect x="380" y="225" width="290" height="285" rx="20" class="zone zone-arm"/>
+  <text x="404" y="250" class="label">ZYNQ-7020 · ARM / LINUX</text>
+  <text x="404" y="286" class="h">DVB-T services</text>
+  <rect x="404" y="316" width="242" height="54" rx="10" class="pill"/><circle cx="426" cy="343" r="5" class="cyan"/><text x="443" y="348" class="mono">TX daemon · :8089</text>
+  <rect x="404" y="389" width="242" height="54" rx="10" class="pill-safe"/><circle cx="426" cy="416" r="5" class="mint"/><text x="443" y="421" class="mono">RX daemon · :8088</text>
+  <text x="404" y="478" class="small">RTMP ingest · API · web UI</text>
+  <text x="404" y="499" class="small">MPEG-TS stream · status</text>
+
+  <!-- FPGA -->
+  <rect x="745" y="225" width="290" height="285" rx="20" class="zone zone-fpga"/>
+  <text x="769" y="250" class="label">ZYNQ-7020 · FPGA FABRIC</text>
+  <text x="769" y="286" class="h">DVB-T 2K cores</text>
+  <rect x="769" y="316" width="242" height="54" rx="10" class="pill"/><circle cx="791" cy="343" r="5" class="cyan"/><text x="808" y="339" class="mono">TX: FEC + interleave</text><text x="808" y="358" class="small">OFDM modulation · 3× FIR</text>
+  <rect x="769" y="389" width="242" height="54" rx="10" class="pill-safe"/><circle cx="791" cy="416" r="5" class="mint"/><text x="808" y="412" class="mono">RX: DVB-T demod</text><text x="808" y="431" class="small">Sync · decode · transport stream</text>
+  <text x="769" y="478" class="small">2K carriers · RS(204,188)</text>
+  <text x="769" y="499" class="small">Viterbi · energy dispersal</text>
+
+  <!-- RF -->
+  <rect x="1110" y="225" width="270" height="285" rx="20" class="zone zone-rf"/>
+  <text x="1134" y="250" class="label">AD9361 · RF</text>
+  <text x="1134" y="286" class="h">Dual-channel radio</text>
+  <rect x="1134" y="316" width="222" height="54" rx="10" class="pill"/><circle cx="1156" cy="343" r="5" class="cyan"/><text x="1173" y="348" class="mono">TX1 · TX2</text>
+  <rect x="1134" y="389" width="222" height="54" rx="10" class="pill-safe"/><circle cx="1156" cy="416" r="5" class="mint"/><text x="1173" y="421" class="mono">RX1 · RX2</text>
+  <text x="1134" y="478" class="small">70 MHz–6 GHz</text>
+  <text x="1134" y="499" class="small">2R2T RF switching</text>
+
+  <!-- shared control and safety plane -->
+  <rect x="60" y="568" width="1320" height="126" rx="20" class="support"/>
+  <text x="84" y="598" class="label">CONTROL + SAFETY PLANE</text>
+  <rect x="84" y="618" width="230" height="48" rx="10" class="pill"/><circle cx="106" cy="642" r="5" class="cyan"/><text x="123" y="647" class="mono">SSDP discovery</text>
+  <rect x="332" y="618" width="250" height="48" rx="10" class="pill"/><circle cx="354" cy="642" r="5" class="cyan"/><text x="371" y="647" class="mono">6-digit pairing + token</text>
+  <rect x="600" y="618" width="252" height="48" rx="10" class="pill-warn"/><circle cx="622" cy="642" r="5" class="gold"/><text x="639" y="647" class="mono">RTMP stream key</text>
+  <rect x="870" y="618" width="230" height="48" rx="10" class="pill-safe"/><circle cx="892" cy="642" r="5" class="mint"/><text x="909" y="647" class="mono">TX mute at boot</text>
+  <rect x="1118" y="618" width="238" height="48" rx="10" class="pill-safe"/><circle cx="1140" cy="642" r="5" class="mint"/><text x="1157" y="647" class="mono">Persistent SD config</text>
+
+  <text x="60" y="730" class="small">AD7NP · WW7ATS · TEZUKA</text>
+  <text x="1380" y="730" text-anchor="end" class="small">v2.0.0 · PLUTOSKY R2 DVB-T</text>
 </svg>
