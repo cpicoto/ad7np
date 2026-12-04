@@ -111,7 +111,7 @@
     <section class="architecture" id="system">
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">Signal path</div></div><div><h2>One board. The entire chain.</h2><p>The ARM side handles control, networking, MPEG transport, authentication, and the UI. The FPGA side performs the deterministic DVB-T work—from coding and interleaving through OFDM—and the AD9361 takes it to RF.</p></div></div>
-        <img class="diagram" src="architecture.svg" alt="Architecture diagram showing network ingest, Linux daemons, FPGA DVB-T cores and the AD9361 RF transceiver">
+        <img class="diagram" src="/DVB-T_SDR/architecture.svg" alt="Architecture diagram showing network ingest, Linux daemons, FPGA DVB-T cores and the AD9361 RF transceiver">
       </div>
     </section>
 
@@ -119,7 +119,7 @@
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">Operator experience</div></div><div><h2>Control surfaces built into Tezuka.</h2><p>The firmware exposes dedicated Receiver, Transmitter, and Webcam pages inside the existing Tezuka dashboard. No separate PC application is required for basic operation.</p></div></div>
         <div class="feature-grid">
-          <figure class="shot"><img src="plutosky-dashboard.png" width="1600" height="1000" loading="lazy" alt="Tezuka dashboard running on the PlutoSky R2 with DVB-T Transmitter, Receiver and Webcam applications"><figcaption>Live hardware: the Tezuka dashboard on AD7NP’s PlutoSky R2. The DVB-T applications appear natively alongside spectrum, RF, network, and diagnostic tools.</figcaption></figure>
+          <figure class="shot"><img src="/DVB-T_SDR/plutosky-dashboard.png" width="1600" height="1000" loading="lazy" alt="Tezuka dashboard running on the PlutoSky R2 with DVB-T Transmitter, Receiver and Webcam applications"><figcaption>Live hardware: the Tezuka dashboard on AD7NP’s PlutoSky R2. The DVB-T applications appear natively alongside spectrum, RF, network, and diagnostic tools.</figcaption></figure>
           <div class="stack">
             <article class="mini"><span class="tag">RX · :8088</span><h3>DVB-T Receiver</h3><p>Tuning, bandwidth, FEC, guard interval, RF input, gain control, transport-stream playback, and live decoder statistics.</p></article>
             <article class="mini"><span class="tag">TX · :8089</span><h3>DVB-T Transmitter</h3><p>Frequency, 2/6/7/8 MHz channels, modulation, FEC, guard interval, attenuation, digital gain, SDT identity, and explicit arm/stop controls.</p></article>
