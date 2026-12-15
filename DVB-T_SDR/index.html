@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PlutoSky R2 DVB-T SDR — AD7NP</title>
-  <meta name="description" content="AD7NP's PlutoSky R2 DVB-T work: a full-duplex 2K DVB-T transceiver integrated into Tezuka firmware with FPGA signal processing, safe RF control, network ingest, pairing, and a browser dashboard.">
+  <title>PlutoSky R2 DVB-T / DVB-T2 SDR — AD7NP</title>
+  <meta name="description" content="AD7NP's DVB-T and DVB-T2 work in Tezuka firmware: 2K transmit and receive on PlutoSky R2 and LibreSDR, H.265 transport, FPGA signal processing, safe RF control, and verified over-the-air results.">
   <meta name="theme-color" content="#07101a">
   <link rel="canonical" href="https://ad7np.us/DVB-T_SDR/">
-  <meta property="og:title" content="PlutoSky R2 DVB-T SDR — AD7NP">
-  <meta property="og:description" content="FPGA, embedded Linux, RF control, and a complete browser workflow on one PlutoSky R2.">
+  <meta property="og:title" content="PlutoSky R2 DVB-T / DVB-T2 SDR — AD7NP">
+  <meta property="og:description" content="DVB-T plus an on-air-verified DVB-T2 engineering preview: FPGA, embedded Linux, H.265, RF control, and a complete browser workflow.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ad7np.us/DVB-T_SDR/">
   <meta property="og:image" content="https://ad7np.us/DVB-T_SDR/plutosky-dashboard.png">
@@ -39,6 +39,7 @@
     .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{padding:34px 24px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font-size:1.7rem;letter-spacing:-.03em}.metric span{color:var(--muted);font-size:.82rem}
     section{padding:92px 0}.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:end;margin-bottom:46px}.kicker{font:700 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}.section-head h2{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.05em;margin:0}.section-head p{color:var(--muted);font-size:1.05rem;margin:12px 0 0;max-width:700px}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(13,27,41,.9),rgba(7,16,26,.9));border:1px solid var(--line);border-radius:18px;padding:27px;min-height:235px}.num{color:var(--cyan);font:700 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}.card h3{font-size:1.25rem;margin:35px 0 10px}.card p{color:var(--muted);margin:0;font-size:.94rem}.card.accent{border-color:rgba(37,208,166,.42)}
+    .verification{background:linear-gradient(180deg,rgba(37,208,166,.035),rgba(8,22,34,.7),rgba(98,229,255,.025))}.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.proof{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(7,16,26,.88)}.proof strong{display:block;font-size:1.25rem;margin:12px 0 8px}.proof p{color:var(--muted);margin:0}.proof .result{color:var(--mint);font:800 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}.limits{display:grid;grid-template-columns:.55fr 1.45fr;gap:28px;margin-top:18px;border:1px solid rgba(255,202,87,.28);border-radius:18px;padding:26px;background:rgba(255,202,87,.04)}.limits h3{color:var(--gold);margin:0}.limits p{color:#c5c0ae;margin:0}.limits a{color:var(--cyan)}
     .architecture{background:linear-gradient(180deg,transparent,rgba(8,22,34,.6),transparent)}.diagram-scroll{border-radius:24px;overflow:hidden;box-shadow:0 34px 100px rgba(0,0,0,.35)}.diagram{width:100%;height:auto;display:block}
     .feature-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.shot{background:#07101a;border:1px solid var(--line);border-radius:20px;overflow:hidden}.shot img{display:block;width:100%;height:auto}.shot figcaption{padding:16px 20px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line)}
     .stack{display:grid;gap:18px}.mini{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px}.mini h3{margin:0 0 8px}.mini p{margin:0;color:var(--muted);font-size:.93rem}.tag{display:inline-flex;margin-bottom:20px;font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);border:1px solid rgba(255,202,87,.35);border-radius:999px;padding:5px 9px}
@@ -50,18 +51,18 @@
     .note{border:1px solid rgba(255,202,87,.35);background:rgba(255,202,87,.06);border-radius:18px;padding:28px}.note h3{color:var(--gold);margin:0 0 12px}.note p{color:#c5c0ae;margin:0 0 12px}.note p:last-child{margin:0}
     .credits{border-top:1px solid var(--line)}.credits-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.credit{padding:24px 0;border-bottom:1px solid var(--line)}.credit strong{display:block;margin-bottom:4px}.credit span{color:var(--muted);font-size:.92rem}
     footer{border-top:1px solid var(--line);padding:36px 0 55px;color:var(--muted);font-size:.84rem}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-row a{text-decoration:none;color:var(--text)}
-    @media(max-width:900px){.hero{padding-top:65px;min-height:auto}.hero-grid,.section-head,.feature-grid,.app-grid,.pairing,.build,.credits-grid{grid-template-columns:1fr}.scope{max-width:580px;margin:auto}.hardware-gallery{min-height:700px}.device-main{width:90%;right:-10%;bottom:5%}.device-detail{width:30%;top:24%;right:5%}.cards{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.navlinks a:not(.github){display:none}}
-    @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.hero{padding:58px 0}.hero-grid{gap:44px}h1{font-size:3.45rem}.hardware{padding:12px 0 66px}.hardware-gallery{min-height:630px;border-radius:20px}.hardware-copy{left:22px;right:22px;top:24px}.hardware-copy h2{font-size:2.55rem}.device-main{width:112%;max-width:none;right:-25%;bottom:15%}.device-detail{width:38%;right:4%;top:34%;padding:9px;border-radius:13px}.device-detail span{font-size:.55rem}.hardware-note{left:20px;right:20px;bottom:20px}.cards{grid-template-columns:1fr}.diagram-scroll{overflow-x:auto;border-radius:16px}.diagram{width:900px;max-width:none}.app-visual{grid-template-columns:1fr}.app-cards{grid-template-columns:1fr 1fr}.metrics{margin-top:25px}.metric{padding:22px 16px}.metric strong{font-size:1.35rem}.section-head h2{font-size:2.65rem}section{padding:66px 0}.pair-card{padding:20px}.pair-card .code i{height:48px}.app-cards{grid-template-columns:1fr}.phone{max-width:250px}.footer-row{align-items:flex-start;flex-direction:column}.actions{display:grid}.button{justify-content:center;width:100%}.scope{max-width:100%}.lead,h1{overflow-wrap:anywhere}}
+    @media(max-width:900px){.hero{padding-top:65px;min-height:auto}.hero-grid,.section-head,.feature-grid,.app-grid,.pairing,.build,.credits-grid,.limits{grid-template-columns:1fr}.scope{max-width:580px;margin:auto}.hardware-gallery{min-height:700px}.device-main{width:90%;right:-10%;bottom:5%}.device-detail{width:30%;top:24%;right:5%}.cards,.proof-grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.navlinks a:not(.github){display:none}}
+    @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.hero{padding:58px 0}.hero-grid{gap:44px}h1{font-size:3.45rem}.hardware{padding:12px 0 66px}.hardware-gallery{min-height:630px;border-radius:20px}.hardware-copy{left:22px;right:22px;top:24px}.hardware-copy h2{font-size:2.55rem}.device-main{width:112%;max-width:none;right:-25%;bottom:15%}.device-detail{width:38%;right:4%;top:34%;padding:9px;border-radius:13px}.device-detail span{font-size:.55rem}.hardware-note{left:20px;right:20px;bottom:20px}.cards,.proof-grid{grid-template-columns:1fr}.diagram-scroll{overflow-x:auto;border-radius:16px}.diagram{width:900px;max-width:none}.app-visual{grid-template-columns:1fr}.app-cards{grid-template-columns:1fr 1fr}.metrics{margin-top:25px}.metric{padding:22px 16px}.metric strong{font-size:1.35rem}.section-head h2{font-size:2.65rem}section{padding:66px 0}.pair-card{padding:20px}.pair-card .code i{height:48px}.app-cards{grid-template-columns:1fr}.phone{max-width:250px}.footer-row{align-items:flex-start;flex-direction:column}.actions{display:grid}.button{justify-content:center;width:100%}.scope{max-width:100%}.lead,h1{overflow-wrap:anywhere}}
     @media(prefers-reduced-motion:no-preference){.trace path{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 3s ease forwards}.scope{animation:float 7s ease-in-out infinite}@keyframes draw{to{stroke-dashoffset:0}}@keyframes float{50%{transform:translateY(-8px)}}}
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="/"><b>AD7NP</b> / DVB-T SDR</a>
+      <a class="brand" href="/"><b>AD7NP</b> / DVB-T + T2 SDR</a>
       <nav class="navlinks" aria-label="Page navigation">
-        <a href="#work">The work</a><a href="#system">System</a><a href="#build">Build</a>
-        <a class="github" href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#work">The work</a><a href="#dvbt2">DVB-T2 proof</a><a href="#system">System</a><a href="#build">Build</a>
+        <a class="github" href="https://github.com/cpicoto/tezuka_fw/tree/feat/dvbt2" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -71,16 +72,16 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">AD7NP lab notes · FPGA + embedded Linux + RF</div>
-          <h1>A DVB-T station <span class="gradient">inside the SDR.</span></h1>
-          <p class="lead">I am integrating a complete 2K DVB-T receiver and transmitter into the PlutoSky R2: FPGA signal processing, dual-port RF control, network video ingest, safety logic, discovery, pairing, and a browser-based operating console—on one Zynq-7020 board.</p>
+          <h1>DVB-T and DVB-T2, <span class="gradient">inside the SDR.</span></h1>
+          <p class="lead">A complete DVB-T station now has a DVB-T2 engineering path beside it: 2K transmit and receive, H.265 transport, FPGA signal processing, dual-port RF control, safety logic, discovery, pairing, and a browser console on the PlutoSky R2 and LibreSDR.</p>
           <div class="actions">
-            <a class="button primary" href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">Explore the source <span>↗</span></a>
-            <a class="button" href="https://github.com/cpicoto/tezuka_fw/blob/feat/plutoskyr2-dvbt/doc/plutoskyr2_dvbt.md" target="_blank" rel="noopener">Technical notes</a>
+            <a class="button primary" href="https://github.com/cpicoto/tezuka_fw/tree/feat/dvbt2" target="_blank" rel="noopener">Explore the DVB-T2 branch <span>↗</span></a>
+            <a class="button" href="https://github.com/cpicoto/tezuka_fw/blob/feat/dvbt2/doc/dvbt2/verified_results.md" target="_blank" rel="noopener">Verified results</a>
           </div>
-          <div class="status"><span>v2.0.0 branch</span><span>running on PlutoSky R2</span><span>GPL-3.0-or-later</span></div>
+          <div class="status"><span>DVB-T stable baseline</span><span>DVB-T2 engineering preview</span><span>on-air verified 15 Dec 2026</span></div>
         </div>
-        <div class="scope" aria-label="Stylized DVB-T spectrum">
-          <div class="scope-chip">DVB-T · 2K OFDM</div>
+        <div class="scope" aria-label="Stylized DVB-T and DVB-T2 spectrum">
+          <div class="scope-chip">DVB-T / T2 · 2K OFDM</div>
           <svg class="trace" viewBox="0 0 600 290" aria-hidden="true"><path d="M0 245 C35 244 46 237 70 240 C92 241 102 238 122 240 L145 239 L150 98 L165 92 L178 104 L196 95 L211 101 L226 90 L243 100 L258 92 L276 103 L291 94 L310 101 L325 91 L342 99 L358 93 L374 102 L391 94 L407 99 L425 91 L441 102 L457 93 L474 98 L488 92 L501 101 L518 96 L530 103 L535 240 C558 239 570 241 600 240" fill="rgba(98,229,255,.08)" stroke="#62e5ff" stroke-width="4" stroke-linejoin="round"/></svg>
           <div class="scope-label">70 MHz–6 GHz · RX1/RX2 · TX1/TX2</div>
         </div>
@@ -101,31 +102,44 @@
     <div class="metrics">
       <div class="metric"><strong>Zynq-7020</strong><span>FPGA + dual-core ARM</span></div>
       <div class="metric"><strong>AD9361</strong><span>2× receive · 2× transmit</span></div>
-      <div class="metric"><strong>DVB-T 2K</strong><span>In-fabric FEC and OFDM</span></div>
-      <div class="metric"><strong>SD-only</strong><span>Risk-contained development image</span></div>
+      <div class="metric"><strong>DVB-T / T2 2K</strong><span>Selectable transmit and receive</span></div>
+      <div class="metric"><strong>1 / 1.7 / 2 MHz</strong><span>Current DVB-T2 channel widths</span></div>
     </div>
 
     <section id="work">
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker">The work</div></div>
-          <div><h2>Turning an SDR board into a practical DATV appliance.</h2><p>The goal is not merely to demonstrate a DVB-T core. It is to make the whole station usable: boot it, discover it, pair a controller, select RF ports, receive a transport stream, or push video directly into the transmitter.</p></div>
+          <div><h2>Turning SDR boards into practical DATV appliances.</h2><p>The work now spans a production DVB-T path and an on-air DVB-T2 preview: boot it, discover it, select the standard and RF ports, receive a transport stream, or push H.264/H.265 video directly into the transmitter.</p></div>
         </div>
         <div class="cards">
-          <article class="card accent"><div class="num">01 / BOARD</div><h3>PlutoSky R2 integration</h3><p>A dedicated <code>plutoskyr2_dvbt</code> Buildroot target boots the DVB-T FPGA image, enables the software stack, selects 2R2T mode, and packages the complete system for SD-card boot.</p></article>
+          <article class="card accent"><div class="num">01 / BOARDS</div><h3>PlutoSky R2 + LibreSDR</h3><p>The two Zynq-7020 targets now carry DVB-T and DVB-T2 transmit plus the T2 receive front end in one bitstream. Pluto+ remains DVB-T only.</p></article>
           <article class="card"><div class="num">02 / RF</div><h3>Dual-port switching</h3><p>Independent RX1/RX2 and TX1/TX2 selection makes the two-channel AD9361 useful in a real repeater and bench environment instead of locking the design to one RF path.</p></article>
           <article class="card"><div class="num">03 / SAFETY</div><h3>Mute first, transmit deliberately</h3><p>Both transmitter outputs are muted before services start and remain muted at idle—important on PlutoSky R2 hardware with an always-on PA and an active TX LO at boot.</p></article>
-          <article class="card"><div class="num">04 / TRANSPORT</div><h3>Repeater-aware MPEG-TS</h3><p>The stack adds a repeater multiplexer, DVB service-information tables, callsign injection, stream-key-protected RTMP ingest, and UDP/TCP/WebSocket paths.</p></article>
+          <article class="card"><div class="num">04 / TRANSPORT</div><h3>H.264 + H.265 MPEG-TS</h3><p>The repeater multiplexer detects AVC or HEVC, generates DVB-T/T2 service information, and accepts protected RTMP plus UDP, TCP, and WebSocket ingest.</p></article>
           <article class="card"><div class="num">05 / TELEMETRY</div><h3>Performance you can see</h3><p>Runtime counters expose throughput, FEC behavior, transport-stream health, RF state, and transmitter safety timers to the web interface and companion applications.</p></article>
           <article class="card"><div class="num">06 / DISCOVERY</div><h3>Pair once, then operate</h3><p>SSDP discovery and device pairing replace cloud accounts. A local one-time code grants a permanent device token; stored tokens are hashed and can be individually revoked.</p></article>
         </div>
       </div>
     </section>
 
+    <section class="verification" id="dvbt2">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">DVB-T2 · verified on air</div></div><div><h2>The engineering preview is carrying real video.</h2><p>The <code>feat/dvbt2</code> branch has progressed beyond simulation: the signal matches GNU Radio, a commercial tuner locks to the PlutoSky R2, and the two boards exchange live video with the WW7ATS app.</p></div></div>
+        <div class="proof-grid">
+          <article class="proof"><span class="result">COMMERCIAL RECEIVER · PASS</span><strong>225 seconds of picture and sound</strong><p>A TBS 5530 locked to PlutoSky R2 DVB-T2 at 1.7 MHz QPSK 2/3 in 0.32–0.38 s and recorded 134,550 packets with no continuity or packet error.</p></article>
+          <article class="proof"><span class="result">BOARD-TO-BOARD · PASS</span><strong>2,191 frames, none lost</strong><p>PlutoSky R2 to LibreSDR at 2 MHz QPSK 2/3 produced 26,292 FEC blocks with zero bad blocks. At 2 MHz 16-QAM, only 3 of 2,299 frames were skipped.</p></article>
+          <article class="proof"><span class="result">WW7ATS + HEVC · PASS</span><strong>Live 1080p H.265 over RF</strong><p>The WW7ATS app sent 1.7 MHz 16-QAM 2/3 from LibreSDR to PlutoSky R2: 2,978 frames with none lost and 50,626 blocks with none bad.</p></article>
+          <article class="proof"><span class="result">REFERENCE MATCH · PASS</span><strong>57 encoder cases checked</strong><p>Constellations, code rates, rotation, interleaving, pilots, P1 and L1 were compared with GNU Radio; complete 6 and 1.7 MHz signals differed by only −138 dB.</p></article>
+        </div>
+        <div class="limits"><h3>What “supported” means today</h3><p>DVB-T2 is currently a <strong>2K, SISO, single-PLP, 16,200-bit-frame engineering preview</strong> at 1, 1.7 and 2 MHz on PlutoSky R2 and LibreSDR. QPSK and 16-QAM reception are the practical board modes; 64-QAM decoding currently outruns the ARM software receiver. Repeater operation, 10-minute soak runs, 256-QAM, multiple PLPs and wider-channel receive are not yet claimed. <a href="https://github.com/cpicoto/tezuka_fw/blob/feat/dvbt2/doc/dvbt2/verified_results.md" target="_blank" rel="noopener">Read the complete test record ↗</a></p></div>
+      </div>
+    </section>
+
     <section class="architecture" id="system">
       <div class="wrap">
-        <div class="section-head"><div><div class="kicker">Signal path</div></div><div><h2>One board. The entire chain.</h2><p>The ARM side handles control, networking, MPEG transport, authentication, and the UI. The FPGA side performs the deterministic DVB-T work—from coding and interleaving through OFDM—and the AD9361 takes it to RF.</p></div></div>
-        <div class="diagram-scroll"><img class="diagram" src="/DVB-T_SDR/architecture.svg?v=2" alt="Architecture diagram showing separate transmit and receive paths through network clients, Linux daemons, FPGA DVB-T cores and the AD9361 radio, plus a shared control and safety plane"></div>
+        <div class="section-head"><div><div class="kicker">Signal path</div></div><div><h2>One board. Two standards. The entire chain.</h2><p>The ARM side handles control, H.264/H.265 transport, DVB-T2 framing and software LDPC decoding. The FPGA side runs DVB-T plus the deterministic DVB-T2 OFDM and receive front end before the AD9361 takes it to RF.</p></div></div>
+        <div class="diagram-scroll"><img class="diagram" src="/DVB-T_SDR/architecture.svg?v=3" alt="Architecture diagram showing DVB-T and DVB-T2 transmit and receive paths through network clients, Linux daemons, FPGA 2K cores and the AD9361 radio, plus a shared control and safety plane"></div>
       </div>
     </section>
 
@@ -133,11 +147,11 @@
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">Operator experience</div></div><div><h2>Control surfaces built into Tezuka.</h2><p>The firmware exposes dedicated Receiver, Transmitter, and Webcam pages inside the existing Tezuka dashboard. No separate PC application is required for basic operation.</p></div></div>
         <div class="feature-grid">
-          <figure class="shot"><img src="/DVB-T_SDR/plutosky-dashboard.png" width="1600" height="1000" loading="lazy" alt="Tezuka dashboard running on the PlutoSky R2 with DVB-T Transmitter, Receiver and Webcam applications"><figcaption>Live hardware: the Tezuka dashboard on AD7NP’s PlutoSky R2. The DVB-T applications appear natively alongside spectrum, RF, network, and diagnostic tools.</figcaption></figure>
+          <figure class="shot"><img src="/DVB-T_SDR/plutosky-dashboard.png" width="1600" height="1000" loading="lazy" alt="Tezuka dashboard running on the PlutoSky R2 with digital television Transmitter, Receiver and Webcam applications"><figcaption>Live hardware: the Tezuka dashboard on AD7NP’s PlutoSky R2. The same control surfaces now select DVB-T or DVB-T2 while remaining integrated with spectrum, RF, network, and diagnostic tools.</figcaption></figure>
           <div class="stack">
-            <article class="mini"><span class="tag">RX · :8088</span><h3>DVB-T Receiver</h3><p>Tuning, bandwidth, FEC, guard interval, RF input, gain control, transport-stream playback, and live decoder statistics.</p></article>
-            <article class="mini"><span class="tag">TX · :8089</span><h3>DVB-T Transmitter</h3><p>Frequency, 2/6/7/8 MHz channels, modulation, FEC, guard interval, attenuation, digital gain, SDT identity, and explicit arm/stop controls.</p></article>
-            <article class="mini"><span class="tag">VIDEO · BROWSER</span><h3>Webcam to RF</h3><p>An in-browser H.264 encoder can send camera and microphone media directly to the board. RTMP, UDP, TCP, and WebSocket ingest support external production tools too.</p></article>
+            <article class="mini"><span class="tag">RX · :8088</span><h3>DVB-T / DVB-T2 Receiver</h3><p>Select the standard, tune RF and bandwidth, then watch lock, MER, FEC/frame health, transport playback, and decoder load.</p></article>
+            <article class="mini"><span class="tag">TX · :8089</span><h3>DVB-T / DVB-T2 Transmitter</h3><p>Select standard, channel width, constellation, FEC, guard interval, pilot pattern, RF port, drive, service identity, and explicit arm/stop controls.</p></article>
+            <article class="mini"><span class="tag">VIDEO · H.264 / H.265</span><h3>Camera or production feed to RF</h3><p>The WW7ATS app has sent live 1080p HEVC through the multiplexer; browser H.264, RTMP, UDP, TCP, and WebSocket ingest remain available.</p></article>
           </div>
         </div>
       </div>
@@ -149,10 +163,10 @@
         <div class="app-copy">
           <div class="kicker">The companion application</div>
           <h2>WW7ATS puts the radio—and the repeater—in one app.</h2>
-          <p>I built the WW7ATS Flutter app to turn this firmware into an operating system rather than a collection of endpoints. From the same interface, an amateur can work a PlutoSky DVB-T station on the local network or connect through the internet to watch and transmit to the WWATS repeater.</p>
+          <p>I built the WW7ATS Flutter app to turn this firmware into an operating system rather than a collection of endpoints. It now drives live DVB-T2 and H.265 tests between LibreSDR and PlutoSky R2, while retaining the established DVB-T station and internet-repeater workflows.</p>
           <div class="platforms" aria-label="Supported platforms"><span>WINDOWS x64 / ARM64</span><span>MACOS</span><span>LINUX</span><span>IPHONE / IPAD</span><span>ANDROID · REPEATER</span></div>
           <div class="paths">
-            <div class="path local"><strong>Direct RF through PlutoSky R2</strong><span>WW7ATS discovers the board, receives its MPEG-TS, controls RX/TX, and sends live H.264/AAC over RTMP or low-latency UDP for transmission on the WWATS 435.25 / 437.75 MHz uplinks.</span></div>
+            <div class="path local"><strong>Direct RF through PlutoSky R2 or LibreSDR</strong><span>WW7ATS discovers the board, selects DVB-T or DVB-T2, controls RX/TX, and sends live H.264 or H.265 transport for transmission on the WWATS 435.25 / 437.75 MHz uplinks.</span></div>
             <div class="path remote"><strong>WWATS repeater over the internet</strong><span>The app watches the club stream with WebRTC or HLS fallback and uses push-to-transmit RTMP, so operators can participate without rebuilding a studio workflow on every platform.</span></div>
           </div>
           <div class="actions" style="margin-top:28px"><a class="button primary" href="/ww7ats/">Get the WW7ATS app</a><a class="button" href="/ww7ats/#guide">See how it works</a></div>
@@ -162,8 +176,8 @@
           <div class="phone"><img src="/ww7ats/screenshots/ww7ats-v2.2.21-main.png" width="828" height="1800" loading="lazy" alt="WW7ATS cross-platform app showing the repeater feed, camera preview and push-to-transmit controls"></div>
           <div class="app-cards">
             <div class="app-card"><b>Find the board</b><span>SSDP across each desktop network interface, with manual host fallback.</span><em>DISCOVERY</em></div>
-            <div class="app-card"><b>Receive directly</b><span>Board MPEG-TS, lock state, SNR, BER, data messages, and RX1/RX2 control.</span><em>RX · :8088</em></div>
-            <div class="app-card"><b>Transmit safely</b><span>Saved DVB parameters, RF port, drive controls, inhibit, PTT, and final-session health summary.</span><em>TX · :8089</em></div>
+            <div class="app-card"><b>Receive directly</b><span>DVB-T/T2 MPEG-TS, lock state, MER, FEC/frame counters, data messages, and RX1/RX2 control.</span><em>RX · :8088</em></div>
+            <div class="app-card"><b>Transmit safely</b><span>Standard-aware DVB parameters, RF port, drive controls, inhibit, PTT, stall recovery, and final-session health.</span><em>TX · :8089</em></div>
             <div class="app-card"><b>Use the best encoder</b><span>VideoToolbox, NVENC, Intel VA-API/QSV, or software x264 profiles validated against channel capacity.</span><em>CBR H.264 + AAC</em></div>
           </div>
         </div>
@@ -190,31 +204,31 @@
 
     <section id="build">
       <div class="wrap">
-        <div class="section-head"><div><div class="kicker">Build &amp; boot</div></div><div><h2>A separate image for deliberate experimentation.</h2><p>The DVB-T variant is intentionally SD-only. It leaves the standard PlutoSky R2 image available and avoids squeezing an FFmpeg-capable root filesystem into the QSPI budget.</p></div></div>
+        <div class="section-head"><div><div class="kicker">Build &amp; boot</div></div><div><h2>A separate image for deliberate experimentation.</h2><p>The DVB-T/T2 variant remains SD-only. The current DVB-T2 capability lives on <code>feat/dvbt2</code> and should be treated as an engineering preview rather than a stable release.</p></div></div>
         <div class="build">
-          <div class="terminal"><div class="terminal-bar">TEZUKA_FW / FEAT/PLUTOSKYR2-DVBT</div><pre><b>$</b> git clone https://github.com/cpicoto/tezuka_fw
+          <div class="terminal"><div class="terminal-bar">TEZUKA_FW / FEAT/DVBT2</div><pre><b>$</b> git clone https://github.com/cpicoto/tezuka_fw
 <b>$</b> cd tezuka_fw
-<b>$</b> git switch feat/plutoskyr2-dvbt
+<b>$</b> git switch feat/dvbt2
 <b>$</b> ./getbuildroot.sh
 <b>$</b> ./build.sh plutoskyr2_dvbt
 
 <span style="color:#7f98aa"># Copy images/sdimg/* to a FAT32 SD card.</span></pre></div>
-          <aside class="note"><h3>Before upgrading an older Tezuka image</h3><p>Very old images may leave a valid but incompatible U-Boot environment in QSPI. Follow the branch’s installation notes before the first boot; do not blindly flash the generated files.</p><p>Ethernet identity is derived from the serial stored in <code>/mnt/jffs2/serial.txt</code>. Cloned flash images must not share that serial, or they will generate the same MAC address.</p><p><a href="https://github.com/cpicoto/tezuka_fw/blob/feat/plutoskyr2-dvbt/doc/plutoskyr2_dvbt.md" target="_blank" rel="noopener">Read the complete installation notes ↗</a></p></aside>
+          <aside class="note"><h3>Before upgrading an older Tezuka image</h3><p>Very old images may leave a valid but incompatible U-Boot environment in QSPI. Follow the branch’s installation notes before the first boot; do not blindly flash the generated files.</p><p>Ethernet identity is derived from the serial stored in <code>/mnt/jffs2/serial.txt</code>. Cloned flash images must not share that serial, or they will generate the same MAC address.</p><p><a href="https://github.com/cpicoto/tezuka_fw/blob/feat/dvbt2/doc/plutoskyr2_dvbt.md" target="_blank" rel="noopener">Installation notes ↗</a> &nbsp;·&nbsp; <a href="https://github.com/cpicoto/tezuka_fw/blob/feat/dvbt2/doc/dvbt2/verified_results.md" target="_blank" rel="noopener">DVB-T2 test record ↗</a></p></aside>
         </div>
       </div>
     </section>
 
     <section class="credits">
       <div class="wrap">
-        <div class="section-head"><div><div class="kicker">Credits</div></div><div><h2>Built by an open-source radio community.</h2><p>This page describes my integration work, but the DVB-T system is a collaboration with deep roots in several excellent projects.</p></div></div>
+        <div class="section-head"><div><div class="kicker">Credits</div></div><div><h2>Built by an open-source radio community.</h2><p>This page describes my integration work, but the DVB-T/T2 system is a collaboration with deep roots in several excellent projects.</p></div></div>
         <div class="credits-grid">
-          <div><div class="credit"><strong>Wade, W7ITL · ne0phaze</strong><span>Creator and maintainer of the WW7ATS DVB-T FPGA cores, RX/TX daemons, web applications, FEC path, and safety framework.</span></div><div class="credit"><strong>Carlos, AD7NP · cpicoto</strong><span>PlutoSky R2 integration, dual-port RF switching, safe mute behavior, telemetry API, repeater mux/SI tables, SSDP discovery, board variants, and Tezuka integration.</span></div></div>
+          <div><div class="credit"><strong>Wade, W7ITL · ne0phaze</strong><span>Creator and maintainer of the WW7ATS DVB-T FPGA cores, RX/TX daemons, web applications, FEC path, and safety framework.</span></div><div class="credit"><strong>Carlos, AD7NP · cpicoto</strong><span>Tezuka and board integration, DVB-T2/H.265 implementation and validation, dual-port RF switching, telemetry, repeater mux/SI, discovery, and WW7ATS operation.</span></div></div>
           <div><div class="credit"><strong>Evariste, F5OEO · Tezuka firmware</strong><span>The universal SDR firmware, Buildroot platform, and dashboard that make this integrated image possible.</span></div><div class="credit"><strong>Daniel, EA4GPZ · Maia SDR</strong><span>The Maia-SDR FPGA and web foundation, alongside Analog Devices HDL/libiio, GNU Radio gr-dtv, FFmpeg, mpegts.js, and minih264e.</span></div></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap footer-row"><div>AD7NP · Carlos Picoto · Amateur Extra</div><div><a href="https://github.com/cpicoto/tezuka_fw/tree/feat/plutoskyr2-dvbt" target="_blank" rel="noopener">Source</a> &nbsp;·&nbsp; <a href="https://www.qrz.com/db/AD7NP" target="_blank" rel="noopener">QRZ</a> &nbsp;·&nbsp; <a href="/">Home</a></div></div></footer>
+  <footer><div class="wrap footer-row"><div>AD7NP · Carlos Picoto · Amateur Extra</div><div><a href="https://github.com/cpicoto/tezuka_fw/tree/feat/dvbt2" target="_blank" rel="noopener">Source</a> &nbsp;·&nbsp; <a href="https://www.qrz.com/db/AD7NP" target="_blank" rel="noopener">QRZ</a> &nbsp;·&nbsp; <a href="/">Home</a></div></div></footer>
 </body>
 </html>

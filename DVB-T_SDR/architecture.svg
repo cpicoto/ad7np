@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
-  <title id="title">PlutoSky R2 end-to-end DVB-T architecture</title>
-  <desc id="desc">Separate transmit and receive signal paths connect network clients through Linux daemons and FPGA DVB-T 2K cores to the AD9361 radio, with a shared control and safety plane.</desc>
+  <title id="title">PlutoSky R2 end-to-end DVB-T and DVB-T2 architecture</title>
+  <desc id="desc">Separate transmit and receive signal paths connect network clients through Linux daemons and FPGA DVB-T and DVB-T2 2K cores to the AD9361 radio, with a shared control and safety plane.</desc>
   <defs>
     <marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62e5ff"/></marker>
     <marker id="arrow-mint" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#25d0a6"/></marker>
@@ -17,7 +17,7 @@
 
   <text x="60" y="62" class="label">PLUTOSKY R2 · END-TO-END SIGNAL PATH</text>
   <text x="60" y="103" class="title">One board. Two directions. One protected control plane.</text>
-  <text x="60" y="132" class="subtitle">Network media ⇄ ARM/Linux ⇄ FPGA DVB-T 2K ⇄ AD9361 RF</text>
+  <text x="60" y="132" class="subtitle">Network media ⇄ ARM/Linux ⇄ FPGA DVB-T / DVB-T2 2K ⇄ AD9361 RF</text>
 
   <!-- connectors behind the nodes -->
   <path d="M305 271H380" class="tx"/><path d="M670 271H745" class="tx"/><path d="M1035 271H1110" class="tx"/>
@@ -49,7 +49,7 @@
   <!-- ARM/Linux -->
   <rect x="380" y="225" width="290" height="285" rx="20" class="zone zone-arm"/>
   <text x="404" y="250" class="label">ZYNQ-7020 · ARM / LINUX</text>
-  <text x="404" y="286" class="h">DVB-T services</text>
+  <text x="404" y="286" class="h">DVB-T / T2 services</text>
   <rect x="404" y="316" width="242" height="54" rx="10" class="pill"/><circle cx="426" cy="343" r="5" class="cyan"/><text x="443" y="348" class="mono">TX daemon · :8089</text>
   <rect x="404" y="389" width="242" height="54" rx="10" class="pill-safe"/><circle cx="426" cy="416" r="5" class="mint"/><text x="443" y="421" class="mono">RX daemon · :8088</text>
   <text x="404" y="478" class="small">RTMP ingest · API · web UI</text>
@@ -58,11 +58,11 @@
   <!-- FPGA -->
   <rect x="745" y="225" width="290" height="285" rx="20" class="zone zone-fpga"/>
   <text x="769" y="250" class="label">ZYNQ-7020 · FPGA FABRIC</text>
-  <text x="769" y="286" class="h">DVB-T 2K cores</text>
-  <rect x="769" y="316" width="242" height="54" rx="10" class="pill"/><circle cx="791" cy="343" r="5" class="cyan"/><text x="808" y="339" class="mono">TX: FEC + interleave</text><text x="808" y="358" class="small">OFDM modulation · 3× FIR</text>
-  <rect x="769" y="389" width="242" height="54" rx="10" class="pill-safe"/><circle cx="791" cy="416" r="5" class="mint"/><text x="808" y="412" class="mono">RX: DVB-T demod</text><text x="808" y="431" class="small">Sync · decode · transport stream</text>
-  <text x="769" y="478" class="small">2K carriers · RS(204,188)</text>
-  <text x="769" y="499" class="small">Viterbi · energy dispersal</text>
+  <text x="769" y="286" class="h">DVB-T / T2 2K cores</text>
+  <rect x="769" y="316" width="242" height="54" rx="10" class="pill"/><circle cx="791" cy="343" r="5" class="cyan"/><text x="808" y="339" class="mono">TX: T/T2 FEC + frame</text><text x="808" y="358" class="small">P1 · pilots · OFDM · 3× FIR</text>
+  <rect x="769" y="389" width="242" height="54" rx="10" class="pill-safe"/><circle cx="791" cy="416" r="5" class="mint"/><text x="808" y="412" class="mono">RX: T demod + T2 front end</text><text x="808" y="431" class="small">Sync · equalize · cells · DMA</text>
+  <text x="769" y="478" class="small">2K · T2 16k LDPC/BCH on ARM</text>
+  <text x="769" y="499" class="small">DVB-T Viterbi + RS in fabric</text>
 
   <!-- RF -->
   <rect x="1110" y="225" width="270" height="285" rx="20" class="zone zone-rf"/>
@@ -83,5 +83,5 @@
   <rect x="1118" y="618" width="238" height="48" rx="10" class="pill-safe"/><circle cx="1140" cy="642" r="5" class="mint"/><text x="1157" y="647" class="mono">Persistent SD config</text>
 
   <text x="60" y="730" class="small">AD7NP · WW7ATS · TEZUKA</text>
-  <text x="1380" y="730" text-anchor="end" class="small">v2.0.0 · PLUTOSKY R2 DVB-T</text>
+  <text x="1380" y="730" text-anchor="end" class="small">FEAT/DVBT2 · ON-AIR VERIFIED 2026-12-15</text>
 </svg>
